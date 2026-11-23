@@ -1,0 +1,579 @@
+% !TEX root = ./NT_Notes.tex
+\documentclass[11pt]{scrartcl}
+
+%%%%%%%%%%%%%% LATEX SAMPLE FILE %%%%%%%%%%%%%%%%
+% A line which starts with a % sign
+% is called a COMMENT. It is IGNORED
+% by the LaTeX processor.
+
+% Include math
+\usepackage{amsmath,amssymb}
+% Include links
+\usepackage{hyperref}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+% \usetikzlibrary{positioning,chains,fit,shapes,calc}
+\usepackage{forest}
+% \usetikzlibrary{graphs,graphdrawing,arrows.meta}
+\usepackage[utf8x]{inputenc}
+\usepackage[dutch]{babel}
+\usepackage{tikz}
+\usetikzlibrary{shadows}
+% \usegdlibrary{trees}
+\usepackage{framed}
+\usepackage[framed]{ntheorem}
+\usepackage{xcolor}
+
+
+\makeatletter
+\renewenvironment{cases}[1][l]{\matrix@check\cases\env@cases{#1}}{\endarray\right.}
+\def\env@cases#1{%
+  \let\@ifnextchar\new@ifnextchar
+  \left\lbrace\def\arraystretch{1.2}%
+  \array{@{}#1@{\quad}l@{}}}
+\makeatother
+
+
+
+
+%%%%%%%%%%%%%  THEOREMS  %%%%%%%%%%%%%%%%%
+% Let's define some theorem environments
+% To use later in the paper
+\theoremstyle{plain} % other options: definition, remark
+
+% By including [theorem], the lemma follows the numbering of theorem
+% e.g. Thm 1, Lemma 2, Thm 3, Thm 4, \dots
+\theoremstyle{definition}
+% \newtheorem{definition}{Definition} % the star prevents numbering
+
+% Remarks
+
+
+
+\definecolor{formalshade}{rgb}{0.95,0.95,1}
+\definecolor{darkblue}{rgb}{0,0,1}
+
+% \newenvironment{proof}{%
+%   \def\FrameCommand{%
+%     \hspace{1pt}%
+%     {\color{darkblue}\vrule width 2pt}%
+%     {\color{formalshade}\vrule width 4pt}%
+
+%   }%
+%   \MakeFramed{\advance\hsize-\width\FrameRestore}%
+%   \noindent\hspace{-4.55pt}% disable indenting first paragraph
+%   \begin{adjustwidth}{}{7pt}%
+%   \vspace{2pt}\vspace{2pt}%
+% }
+% {%
+%   \vspace{2pt}\end{adjustwidth}\endMakeFramed%
+% }
+
+\newenvironment{pf}{\paragraph{} \textit{Proof.}}{\hfill$\square$}
+\newenvironment{coro}{\paragraph{} \textbf{Corollary.}}{}
+
+
+\theoremclass{Problem}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+ \newcommand{\pmbox}[1]{
+  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=black, fill=green!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+  \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+  \noindent%
+  \begin{tikzpicture}%
+    \node [pmbox] (box){%
+      \begin{minipage}{0.95\textwidth}%
+        \text{#1}%
+      \end{minipage}%
+    };%\
+    \node[fancytitle, right = 10pt] at (box.north west) { \textbf{Problem}
+    };%
+    \end{tikzpicture}}
+
+\def\theoremframecommand{\pmbox}
+\newshadedtheorem{problem}{Problem}
+
+\theoremclass{Remark}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+ \newcommand{\rmbox}[1]{
+  \tikzstyle{rmbox} = [rectangle, rounded corners, draw=black, fill=black!5, opacity = 0.8, inner sep=10pt, drop shadow={fill=black!5, opacity=.5}]%
+  \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+  \noindent%
+  \begin{tikzpicture}%
+    \node [rmbox] (box){%
+      \begin{minipage}{0.95\textwidth}%
+        \text{#1}%
+      \end{minipage}%
+    };%\
+    \node[fancytitle, right = 10pt] at (box.north west) { \textbf{Remark}
+    };%
+    \end{tikzpicture}}
+
+\def\theoremframecommand{\rmbox}
+\newshadedtheorem{remark}{Remark}
+
+\theoremclass{Proof}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+ \newcommand{\pppmbox}[1]{
+  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=black, fill=cyan!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+  \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+  \noindent%
+  \begin{tikzpicture}%
+    \node [pmbox] (box){%
+      \begin{minipage}{0.95\textwidth}%
+        \text{#1}%
+      \end{minipage}%
+    };%\
+    \node[fancytitle, right = 10pt] at (box.north west) { \textbf{Proof}
+    };%
+    \end{tikzpicture}}
+
+\def\theoremframecommand{\pppmbox}
+\newshadedtheorem{proof}{Proof}
+
+\theoremclass{Example}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+ \newcommand{\embox}[1]{
+  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=black, fill=Dandelion!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+  \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+  \noindent%
+  \begin{tikzpicture}%
+    \node [pmbox] (box){%
+      \begin{minipage}{0.95\textwidth}%
+        \text{#1}%
+      \end{minipage}%
+    };%\
+    \node[fancytitle, right = 10pt] at (box.north west) { \textbf{Example}
+    };%
+    \end{tikzpicture}}
+
+\def\theoremframecommand{\embox}
+\newshadedtheorem{example}{Example}
+
+
+\theoremclass{Definition}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+
+ \newcommand{\dpmbox}[1]{
+  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=black, fill=gray!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+  \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+  \noindent%
+  \begin{tikzpicture}%
+    \node [pmbox] (box){%
+      \begin{minipage}{0.95\textwidth}%
+        \text{#1}%
+      \end{minipage}%
+    };%\
+    \node[fancytitle, right = 10pt] at (box.north west) { \textbf{Definition}
+    };%
+    \end{tikzpicture}}
+
+\def\theoremframecommand{\dpmbox}
+\newshadedtheorem{definition}{Definition}
+    
+\theoremclass{Theorem}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+\newcommand{\tpmbox}[1]{
+\tikzstyle{tpmbox} = [rectangle, rounded corners, draw=black, fill=gray!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+\tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+\noindent%
+\begin{tikzpicture}%
+\node [tpmbox] (box){%
+  \begin{minipage}{0.95\textwidth}%
+    \textit{#1}%
+  \end{minipage}%
+};%\
+\node[fancytitle, right = 10pt] at (box.north west) { \textbf{Theorem}
+};%
+\end{tikzpicture}}
+
+\def\theoremframecommand{\tpmbox}
+\newshadedtheorem{theorem}{Theorem}
+
+\theoremclass{Lemma}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+\newcommand{\lmbox}[1]{
+\tikzstyle{lmbox} = [rectangle, rounded corners, draw=black, fill=gray!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+\tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+\noindent%
+\begin{tikzpicture}%
+\node [lmbox] (box){%
+  \begin{minipage}{0.95\textwidth}%
+    \textit{#1}%
+  \end{minipage}%
+};%\
+\node[fancytitle, right = 10pt] at (box.north west) { \textbf{Lemma}
+};%
+\end{tikzpicture}}
+
+\def\theoremframecommand{\lmbox}
+\newshadedtheorem{lemma}{Theorem}
+
+
+\theoremclass{Proposition}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+\newcommand{\propmbox}[1]{
+\tikzstyle{tpmbox} = [rectangle, rounded corners, draw=black, fill=orange!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+\tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+\noindent%
+\begin{tikzpicture}%
+\node [tpmbox] (box){%
+  \begin{minipage}{0.95\textwidth}%
+    \textit{#1}%
+  \end{minipage}%
+};%\
+\node[fancytitle, right = 10pt] at (box.north west) { \textbf{Proposition}
+};%
+\end{tikzpicture}}
+
+\def\theoremframecommand{\propmbox}
+\newshadedtheorem{proposition}{Proposition}
+
+
+\theoremclass{Corollary}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+\newcommand{\corombox}[1]{
+\tikzstyle{tpmbox} = [rectangle, rounded corners, draw=black, fill=Melon!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+\tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+\noindent%
+\begin{tikzpicture}%
+\node [corombox] (box){%
+  \begin{minipage}{0.95\textwidth}%
+    \textit{#1}%
+  \end{minipage}%
+};%\
+\node[fancytitle, right = 10pt] at (box.north west) { \textbf{Corollary}
+};%
+\end{tikzpicture}}
+
+\def\theoremframecommand{\corombox}
+\newshadedtheorem{corollary}{Corollary}
+
+\theoremclass{Solution}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+
+ \newcommand{\spmbox}[1]{
+  \tikzstyle{spmbox} = [rectangle, rounded corners, fill=green!5, draw=black, inner sep=10pt]%
+  \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+  \noindent%
+  \begin{tikzpicture}%
+    \node [spmbox] (box){%
+      \begin{minipage}{0.95\textwidth}%
+        \text{#1}%
+      \end{minipage}%
+    };%\
+    \node[fancytitle, right=10pt] at (box.north west) {\textbf{Solution}%
+    };%
+    \end{tikzpicture}}
+ 
+\def\theoremframecommand{\spmbox}
+\newshadedtheorem{solution}{Solution}
+
+\newcommand{\of}{\circ}
+
+% \begin{figure}
+%     \centering%
+%     \begin{tikzpicture}
+%         \node at (0,0) (a) {a};
+%         \node at (1,0) (b) {b};
+%         \draw (a)--(b);
+
+%         \node[above = \baselineskip of current bounding box] {%
+%             \begin{minipage}{0.9\linewidth}
+%                 Text or whatever you want to put here.
+
+%                 \begin{equation*}
+%                     1 = 2
+%                 \end{equation*}
+%             \end{minipage}%
+%         };
+%         \draw (current bounding box.north west) rectangle (current bounding box.south east);
+%     \end{tikzpicture}
+% \end{figure}
+
+
+%%%%%%%%%%%%%%  PAGE SETUP %%%%%%%%%%%%%%%%%
+% LaTeX has big default margins
+\usepackage[margin=1.5in]{geometry}
+
+% The following sets up some headers
+\usepackage{fancyhdr}
+% \pagestyle{fancy}
+\lhead{Number Theory Notes} % Left Header
+\rhead{\thepage} % Right Header
+\cfoot{} % Center Foot (empty)
+
+%%%%%%%%%%%%% SHORTCUTS %%%%%%%%%%%%%%%%%%%%
+% You can define your own shortcuts too.
+% Examples of custom commands
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\cbrt}[1]{\sqrt[3]{#1}}
+
+% Document content begins here
+\begin{document}
+% \usegdlibrary{trees}
+
+
+
+% Set up a title
+\title{Number Theory}
+\author{Raymond Xu}
+\date{\today}
+\maketitle
+
+% \begin{abstract}
+%   % This is an example of a \LaTeX\ document,
+%   % complete with theorems and headers and the like.
+% \end{abstract}
+
+% This line makes a ToC
+\tableofcontents
+
+% This line starts a new page
+\eject
+
+\section{Olympiad Number Theory}
+
+Result from China on Quadratic Residues
+
+\begin{problem}[IMSC 2023]
+Let $n$ be a positive integer. Prove there exists an integer $N$ such that, for every prime number $p > N$, there exist $n$ consecutive numbers such that all of them are quadratic residues.
+\end{problem}
+
+\begin{solution}
+Note that it suffices to show \[\frac{1}{2^{k}} \sum_{x \in \mathbb F_p} \prod_{i=x+1}^{x+k} \left ( 1 + \left ( \frac{i}{p} \right ) \right )\ge 1\] where $\left ( \right )$ denotes the Jacobi/Legendre symbol. Note that we have to correct for when the symbol evlautes to $0$, but this is actually not a big deal, because it makes the bound weaker via not multiplying a nonnegative quantity by $2$. Expand the entire product to get \[p + \sum_P \sum_{x \in \mathbb F_p} \left ( \frac{P(x)}{p}\right ) \ge 2^k\] where $P$ denotes the polynomials with some nonempty subset of roots from the set $\{x+1, x+2, \ldots, x+k\}$, of which there are exactly $2^{k}-1$. 
+
+By the Hesse-Weil bound, we can count the number of points $(x,y)$ by \[|(p+1) - \#C(\mathbb F_p)| \le 2g\sqrt{p}\] so about half of the points evaluate to $1$ under the Jacobi symbol, with an error of $4g\sqrt{p}$. Using Riemann-Roch, we may show that $g \le \frac{d(d-1)}{2}$ where $d=k$ is the degree of the curve, so it suffices to show \[p - (2^{k}-1)d(d-1)\sqrt{p} \ge 2^{k}\] but the quantity on the LHS is eventually increasing and diverges as $p \to \infty$, so we are done. 
+\end{solution}
+
+\section{Analytic Number Theory}
+
+\begin{theorem}[Abel's]
+  Given an arithmetic function $a(n)$, define \[A(x) = \sum_{1\le n \le x} a(n)\] where $A(x) = 0$ iff $x<1$. Given a continuous and differentiable functino $f(x)$, \[\sum_{y < n \le x} = A(x)f(x) - A(y)f(y) - \int_y^x A(t) f'(t) \ \mathrm dt\]
+\end{theorem}
+
+\begin{proof} 
+  By integration by parts, $Af = \int A'f + \int Af'$ where we define the derivative of $A'$ as infinity, i.e. a delta function at integers when $A$ jumps, or $0$. Formally, this is called Riemann-Stieltjes integration, but the idea is just write $A$ in terms of sums of Dirac delta functions. We can also round out the edges of $A$ and give it a very very large slope at integer points. 
+\end{proof}
+\subsection{Merten's Theorems}
+
+Presented in a slightly wrong order, because last two problems motivate the first. I also don't prove anything about the convergence or behavior; I only consider the asymptotic behavior. More to be found in appendix. 
+
+\begin{theorem}[First]
+  \[\lim_{x\to \infty} \sum_{p \le x} \frac{\log p}{p} = \log x + C + O\left ( \frac{1}{\log x} \right )\]
+\end{theorem}
+
+\begin{proof}
+  Note that \[\sum_{k=1}^x \log k = x\log x - x + O(1) \] by integral bounding. Also note that \[\sum_{d\mid n } \Lambda(d) = \log n\] so we may write \[x \log x - x + O(1) = \sum_{k=1}^x \log k = \sum_{k=1}^x \sum_{d\mid k} \Lambda(d)\] \[ = \sum_{k=1}^n \Lambda(k) \left \lfloor \frac{x}{k} \right \rfloor = x \sum_{k \le x} \frac{\Lambda k}{k} + O(\phi(x))\] where we note that $\lim_{x\to \infty} \frac{\phi(x)}{\vartheta(x)} = 1$ and $\vartheta(x) < cx$ for some constant. Then \[\sum_{k \le x} \frac{\Lambda(k)}{d} = \sum_{p\le x} \frac{\log p}{x} + O\left ( \sum_{p\le \sqrt{x}} \frac{\log p}{p^2} \right )\] so we have shown that $\lim_{x\to \infty} \frac{1}{\log x} \sum_{p\le x} \frac{\log p}{x} = 1$. 
+\end{proof}
+
+\begin{theorem}[Second]
+  \[\sum_{p\le x} \frac{1}{p} = \log \log x + O(1)\]
+\end{theorem}
+
+\begin{proof}
+  First proof. Let $R(x) = \sum_{p\le n} \frac{\log p}{p} - \log x = O(1)$. Then Abel's theorem on $a(n) = \begin{cases}[c]
+    \frac{\log n}{n} & \text{if $n$ is prime} \\ 0 & \text{otherwise}
+  \end{cases}$ and $f(n) = \frac{1}{\log n}$ gives \[\sum_{2\le p \le x} \frac{1}{p} = \frac{A(x)}{\log x} + \int_{2}^x \frac{A(t)}{t\log^2 t} \ \mathrm dt\] \[= 1 + \int_2^x \frac{1}{t\log t} \ \mathrm dt = O(1) + \log \log x\] for $x>>0$. 
+\end{proof}
+
+\begin{theorem}[Third]
+  \[\lim_{x\to \infty } \log x \prod_{p\le x} \left (1 -  \frac{1}{p} \right ) = e^{-\gamma}\] where $\gamma$ is the Euler-Mascheroni constant. 
+\end{theorem}
+
+\begin{proof}
+  Note that \[\log \prod_{p\le x} \left (1 - \frac{1}{p} \right ) = -\sum_{p\le x} \frac{1}{p} - \frac{1}{2}O(\sum_{p\le x} \frac{1}{p^2}) = \log \frac{O(1)}{\log n}\] so exponentiating gives the result. More on the constnat in appendix. 
+\end{proof}
+
+\subsection{Interesting Results from NT Textbook}
+
+A Dirichlet inverse of an arithmetic function $a$, called $a^{-1}$ is the unique function such that \[L(s, a) \cdot L(s, a^{-1}) = \zeta(s)\] This function is unique and can be inductively generated by \[f^{-1}(x) = -\frac{1}{a(1)}\sum_{d\mid n \\ d\neq n} a\left ( \frac{n}{d} \right )a^{-1}(d)\]
+Furthermore, define the generalized convolution $\alpha \of F$ for a function $F$ defined on positive reals to be \[(\alpha \of F)(x) = \sum_{n\le x} \alpha(n) F\left ( \frac{x}{n} \right )\]
+
+\begin{lemma}
+  For any arithmetic functions $\alpha$ and $\beta$ and a function $F$ defined on positive reals, \[\alpha \of (\beta \of F) = (\alpha \ast \beta) \of (F)\]
+\end{lemma}
+
+\begin{pf}
+  Note that \[(\alpha \of (\beta \of F))(x) = \sum_{n\le x}\alpha(n) \sum_{m\le \frac{x}{n}} \beta(m)F \left ( \frac{x}{mn} \right ) = \sum_{mn \le x} \alpha(n) \beta(m) F\left ( \frac{x}{mn} \right )\] \[ = \sum_{k\le x} \left ( \sum_{n \mid k} \alpha(n) \beta \left ( \frac{k}{n} \right )  \right ) F\left ( \frac{x}{k} \right )\] \[ = \sum_{k\le x} (\alpha \ast \beta)(k) F\left ( \frac{x}{k} \right ) = ((\alpha \ast \beta) \of F) (x)\]
+\end{pf}
+
+\begin{theorem}[Generalized Inversion]
+  Given an arithmetic function $a(n)$ and a function $F$ defined on positive reals, \[G(x) = \sum_{n \le x} a(n) F\left (\frac{x}{n} \right ) \iff F(x) = \sum_{n\le x} \mu(n) a(n) G\left (\frac{x}{n}\right )\]
+\end{theorem}
+
+\begin{pf}
+  $G = \alpha \of F$ by definition, so \[\alpha^{-1}(G) = \alpha^{-1} \of (\alpha \of F) = (\alpha^{-1} \ast \alpha) \of F = F\]
+\end{pf}
+
+\begin{coro}
+If $\alpha$ is completely multiplicative, then \[G(x) = \sum_{n\le x} \alpha(n)F\left (\frac{x}{n} \right ) \iff F(x) = \sum_{n\le x} \mu(n) \alpha(n)G\left ( \frac{x}{n} \right )\]
+\end{coro}
+
+\begin{pf}
+  $\frac{1}{L(s, \alpha)} = L(s, \mu \alpha)$. 
+\end{pf}
+
+% \begin{lemma}[Gauss' Lemma]
+%   For a prime $p$ and $n \in \mathbb F_p$, if $m$ is the number of terms in \[n, 2n, \ldots, \frac{p-1}{2}n\] which are greater than $\frac{p}{2}$, then \[\left ( \frac{n}{p} \right ) = (-1)^m\]
+% \end{lemma}
+
+% \begin{pf}
+  
+% \end{pf}
+
+% \begin{remark}
+%   This is also a theorem used in olympiad number theory. 
+% \end{remark}
+
+\subsection{Chebychev Results}
+
+Define the Von Mangoldt function \[\Lambda(n) = \begin{cases}[c]
+  \log p & \text{if $n$ is a prime power $p^k$} \\ 0 & \text{otherwise}
+\end{cases}\] 
+
+There are several forms of the prime number theorem
+
+\begin{definition}[Dirichlet L Function]
+  The $L$ function is a generalization of the Riemann Zeta Function and is \[L(s, \chi) = \sum_{k=1}^\infty \frac{\chi(k)}{k^s}\]
+\end{definition}
+
+We will introduce the concept of Dirichlet Characters, which are Arithmetic Functions $\chi : \mathbb Z \to \mathbb C$, with the crucial property that \[\chi(x) = \begin{cases}
+  0 \text{ if }\gcd(x,m) \neq 1 \\ \chi(x) \text{ if $\gcd(x,m) = 1$}
+\end{cases}\] such that $\chi$ is completely multiplicative and periodic mod $m$. In this case, we say that the Dirichlet character is of modulus $m$. Furthermore, we will denote the conjugate of $\chi$ to be $\overline{\chi}$ such that $\chi \overline{\chi}$ is equivalent to the principal Dirichlet character. 
+
+\begin{proposition}
+  There are exactly $\phi(k)$ Dirichlet characters mod $k$ with values in the finite field. 
+\end{proposition}
+
+\begin{proof}
+   By CRT or isomorphisms, may decompose $k$ into the product of its prime powers. Note that it suffices to consider $k = p^k$ which has a generator. Then the value of this generator uniquely determines all other values, and there are $\phi(k)$ such values. 
+\end{proof}
+
+\begin{theorem}[Orthogonality (Dirichlet Character)]
+  Let $\chi_1, \chi_2, \ldots, \chi_{\phi(k)}$ be the Dirichlet characters $\pmod k$. Then \[\sum_{i=1}^{\phi(k)} \overline{\chi_i(a)} \chi(b) = \begin{cases}[c]
+    \phi(k) & \text{if $a \equiv b \pmod k$ and $\gcd(h,k) = 1$} \\ 
+    0 & \text{otherwise}
+  \end{cases}\]
+\end{theorem}
+
+\begin{proof}
+  Dirichlet characters form a group, so their product is only the principal Dirichlet character if $a\equiv b\pmod k$ and $\gcd(a,k) = 0$. 
+\end{proof}
+
+\vspace{5pt}
+
+\begin{proposition}
+  For any non-principal character $\chi$ of modulus $m$, the L function $L(s, \chi)$ extends analytically to a holomorphic function on $\Re s > 0$, i.e. has no poles. 
+\end{proposition}
+
+\begin{proof}
+  % \textbf{Claim: } \[\sum_{p \le x \\ p \equiv h \pmod k} \frac{\log p }{p} = \frac{1}{\varphi(p)} \log x + \sum_\]
+\end{proof}
+
+Define the $L$ functions \[L(s,\chi) = \sum_{k=1}^\infty \frac{\chi(k)}{k^s}\] \[L'(s,\chi) = -\sum_{k=1}^\infty \frac{\chi(k)\log k}{k^s}\]
+\begin{lemma}
+  \[\sum_{p\le x \\ p \equiv h \pmod k} \frac{\log p}{p} = \frac{1}{\varphi(k)} \sum_{p\le x} \frac{\log p}{p} + \frac{1}{\varphi(k)} \sum_{r=2}^{\varphi(k)} \chi_r(h) \sum_{p\le x} \frac{\overline{\chi_r}(p)\log p}{p}\]
+\end{lemma}
+
+\begin{pf}
+  Start with orthogonality. \[\varphi(k) \sum_{p\le x \\ p\equiv h\pmod k} \frac{\log p}{p} = \sum_{p\le x} \sum_{r=1}^{\varphi(k)} \overline{\chi_r}(p) \chi_r(h) \frac{\log p}{p}\] 
+  \[\sum_{p\le x \\ p\equiv h\pmod k} \frac{\log p}{p} = \frac{1}{\varphi(k)} \sum_{r=1}^{\varphi(k)} \chi_r(h) \sum_{p\le x} \frac{\overline{\chi_r}(p) \log p}{p}\] so popping out the principal character yields \[\sum_{p\le x \\ p\equiv h\pmod k} \frac{\log p}{p} = \frac{1}{\varphi(k)} \sum_{p\le x} \frac{\log p}{p} + \sum_{r=2}^{\varphi(k)} \chi_r(h) \sum_{p\le x} \frac{\overline{\chi_r}(p) \log p}{p}\]
+\end{pf}
+
+\begin{lemma}
+  \[\sum_{p \le x} \frac{\chi(p)\log p}{x} = O(1) + -L'(1, \chi) \sum_{n\le x} \frac{\mu(n)\chi(n)}{n}\]
+\end{lemma}
+
+\begin{pf}
+  Consider the sum \[\sum_{n\le x} \frac{\chi(n)\Lambda(n)}{n} = \sum_{n\le x} \sum_{a=1}^\infty \frac{\chi(p^a)\log p}{p^a}\] 
+  \[= \sum_{p\le x} \frac{\chi(p)\log p}{p} + \sum_{p\le x} \sum_{a=2}^\infty \frac{\chi(p^a) \log p}{p}\le \sum_{p\le x} \frac{\chi(p)\log p}{p} + \sum_p \log p \sum_{a=2}^\infty\] 
+  \[= \sum_{p\le x} \frac{\chi(p)\log p}{p}  + O(1)\] 
+  However, $\Lambda(n) = \sum_{d\mid n} \mu(d) \log \frac{n}{d}$ so 
+  \[\sum_{p\le x} \frac{\chi(p)\log p}{p} = O(1) + \sum_{n\le x} \frac{\chi(n)}{n} \sum_{d\mid n} \mu(d) \log \frac{n}{d}\] 
+  \[= O(1) + \sum_{d\le x} \frac{\mu(d)\chi(d)}{d} \sum_{c\le \frac{x}{d}} \frac{\chi(c)\log c}{c}\] 
+  And it suffices to show that $\sum_{c\le \frac{x}{d}} \frac{\chi(c)\log c}{c} = -L'(1, \chi) + O\left ( \frac{\log \frac{x}{d}}{ \frac{x}{d}} \right )$. Use Abel's on $a(n) = \chi(n)$, $A(n) = \sum_{k \le n} a(k)$, $f(n) = \frac{\log n}{n}$ to get the result that \[\sum_{k=x+1}^y a(n) f(n) = A(y)f(y) - A(x) f(x) - \int_{x+1}^y A(t) \frac{1-\log t}{t^2} \ \mathrm dt = O\left (\frac{\log x}{x}\right ). \] from pushing $y$ to infinity because $A$ is periodic. 
+\end{pf}
+
+\begin{lemma}
+  \[L(1,\chi) \sum_{n\le x} \frac{\mu(n)\chi(n)}{n} = O(1)\]
+\end{lemma}
+
+\begin{pf}
+Using the generalized Mobius Inversion, \[x = \sum_{n\le x} \mu(n) \chi(n) G\left (\frac{x}{n} \right ) \iff G(x) = \sum_{n\le x} \chi(n) \frac{x}{n} = x L(1, \chi) + O(1)\] so \[x = \sum_{n\le x } \mu(n) \chi(n) \left ( \frac{x}{n}L(1, \chi) + O(1) \right ) = xL(1,\chi) \sum_{n\le x} \frac{\mu(n) \chi(n)}{n} + O(x)\] so divide by $x$ to finish. 
+\end{pf}
+
+\begin{remark}
+  By the recently proven Quasi Riemann Hypothesis or Generalized Riemann Hypothesis, this is enough to show the Dirichlet density 
+  \[\sum_{p\le x \\ p \equiv h \pmod k} \frac{\log p}{p} = \frac{1}{\varphi(k)} \log x + O(1)\]
+   because $L$ has no roots with $\Re(s) = 1$, so it does not vanish, and we can divide by $L(1, \chi)$. 
+\end{remark}
+
+The following lemma is now not necessary to show because of QRH, but I will state it nevertheless.
+
+\begin{lemma}
+  If $\chi \neq \chi_1$ and $L(1, \chi ) = 0$ we have \[L'(1, \chi) \sum_{n\le x} \frac{\mu(n)\chi(n)}{n} = \log x + O(1)\]
+\end{lemma}
+
+\begin{pf}
+  Take $F(x) = x \log x$ so \[G(x) = \sum_{n \le x} \chi(n) \frac{x}{n}(\log x - \log n) = x\log x \sum_{n\le x} \frac{\chi(n)}{n} - x \sum_{n\le x} \frac{\chi(n)\log n}{n}\] so by Abel's, this is \[G(x) = x\log x \left (L(1, \chi) + O\left (\frac{1}{x}\right )\right ) + x\left ( L'(1,\chi) + O\left ( \frac{\log x}{x} \right ) \right )\] \[ = xL'(1,\chi) + O(\log x)\]
+\end{pf}
+
+\begin{lemma}
+  There are no characters giving $L(1,\chi) = 0$
+\end{lemma}
+
+\begin{pf}
+  Suppose such $\chi$ existed. THen plug $h=1$ to get \[\sum_{p\le x \\ p \equiv 1 \pmod k} \frac{\log p}{p} = \frac{1}{\varphi(k)} \sum_{p\le x} \frac{\log p}{p} + \frac{1}{\varphi(k)} \sum_{r=2}^{\varphi(k)} \sum_{p\le x} \frac{\overline{\chi_r}(p)\log p}{p}\] so \[\sum_{p\le x \\ p\equiv 1\pmod k} \frac{\log p}{p} = \frac{1-N(k)}{\varphi(k)} \log x + O(1)\] because we know $L(1,\chi)$ has no roots for $\chi \in \mathbb R$. Therefore, $N(k) = 0$, so we're done. 
+\end{pf}
+
+\noindent Now we will prove there are infinitely many primes $1 \pmod 4$. Introduce the Dirichlet character \[\chi(x) = \begin{cases}[c]
+  1 & \text{if $x \equiv 1\pmod 4$}\\
+  -1 & \text{if $x\equiv 3\pmod 4$} \\ 
+  0 & \text{otherwise}
+\end{cases}\]
+
+Consider the Dirichlet $L$ function \[L(x,\chi) = \prod_{p} \frac{1}{1-\chi(p)p^{-s}} = \sum_{k=1}^\infty \frac{\chi(k)}{k^s} = 1 - \frac{1}{3^s} + \frac{1}{5^s} - \ldots \]
+
+Then \[\log L(s, \chi) = -\sum_p \log(1-\chi(p)p^{-s}) = \sum_p \chi(p)p^{-s} + O(1)\] \[= \sum_{p \equiv 1\pmod 4} p^{-s} - \sum_{p\equiv 3\pmod 4} p^{-s} +O(1)\]
+
+Note that \[\log \zeta(s) = \sum_p p^{-s}\] which has no poles for $s > 1$, so \[\frac{\log \zeta(s) + L(s, \chi)}{2} = \sum_{p \equiv 1\pmod 4} p^{-s} + O(1)\] Consider the analytic continuation of $\zeta(s)$ and $L(s, \chi)$ over complex $s$. Then $\log L(1, \chi) = \log \frac{\pi}{4}$, so clearly \[\lim_{s \to 1^+}\frac{\log \zeta(s) + \log L(1, \chi)}{2} \approx \frac{1}{2} \log \log x + O(1) \to \infty\] This is enough to show there are infinitely many primes $1 \pmod 4$. Note that this implies the Dirichlet sum is evenly distributed, but it does not imply that the primes are evenly distributed. 
+
+\begin{remark}
+  This proof does not show that the natural density of primes is evenly distributed. For instance, $\frac{1}{2} > \frac{1}{5} + \frac{1}{7}$ but the LHS has $1$ prime and the RHS has $2$ primes. 
+\end{remark}
+
+\subsection{Prime Number Theorem}
+
+\subsubsection{Complex Analysis Proof}
+
+\subsubsection{Elementary Proof}
+
+ELementary proof of PNT by Erdos and Selberg in 1948. 
+
+\begin{theorem}[Selberg's Asymptotic Formula]
+  
+\end{theorem}
+
+\section{Algebraic Number Theory}
+
+\section{Computational Number Theory}
+
+
+\section{Obscure Theorems}
+
+\begin{lemma}[Zolotarev's Lemma]
+    
+\end{lemma}
+
+
+\end{document}

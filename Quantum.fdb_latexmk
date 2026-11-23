@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1794370912.94273 "/Users/ray/Book/Quantum.tex" "Quantum.pdf" "Quantum" 1794370915.67038 0
-  "/Users/ray/Book/Quantum.tex" 1794370912.59419 6854 71e515d099c656cca7d2fd9529f0f2a7 ""
+["pdflatex"] 1794816395.93367 "/Users/ray/Book/Quantum.tex" "Quantum.pdf" "Quantum" 1794816398.61268 0
+  "/Users/ray/Book/Quantum.tex" 1794816392.97805 7681 578a14d31a73d9d5092f91858e12be4a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -27,6 +27,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmti10.tfm" 1136768653 1480 aa8e34af0eb6a2941b776984cf1dfdc4 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb" 1248133631 34811 78b52f49e893bcba91bd7581cdc144c0 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxsl10.pfb" 1248133631 33268 c6f8eb7f8646b55ddad94764eab1ec72 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
@@ -215,9 +216,9 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1777343030 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "Quantum.aux" 1794370915.53425 1219 59e0db4557b905a4e94bb7d991e29837 "pdflatex"
-  "Quantum.pre" 1794370915.03507 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "Quantum.tex" 1794370912.59419 6854 71e515d099c656cca7d2fd9529f0f2a7 ""
+  "Quantum.aux" 1794816398.47189 1902 9a56fa13b7fa3ec5d5ed904557f102c3 "pdflatex"
+  "Quantum.pre" 1794816397.87341 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "Quantum.tex" 1794816392.97805 7681 578a14d31a73d9d5092f91858e12be4a ""
   (generated)
   "Quantum.aux"
   "Quantum.log"

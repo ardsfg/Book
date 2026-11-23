@@ -115,28 +115,51 @@ If you have time, solve \clubg{#2}.\egroup\par}
 \section{Review}
 
 \begin{theorem}[Photoelectric and de Broglie Hypothesis]
-    The energy of a wave is given by \[E = h f\] where $h$ is Planck's Constant and $f$ is the frequency. Furthermore, the momentum is given by \[p = \frac{E}{c} = \frac{h}{\lambda}\] where $\lambda = \frac{c}{f}$ is the wave length. We may substitute $k = \frac{2\pi}{\lambda}$ and $\omega = 2\pi f$ so where $k$ and $\omega$ differ by a factor of $c$ so that \[E = \hbar \omega, p = \hbar k\] 
+    The energy of a wave is given by \[E = h f\] where $h$ is Planck's Constant and $f$ is the frequency. Furthermore, the momentum is given by \[p = \frac{E}{c} = \frac{h}{\lambda}\] where $\lambda = \frac{c}{f}$ is the wave length. We may substitute $k = \frac{2\pi}{\lambda}$ and $\omega = 2\pi f$ so where $k$ and $\omega$ differ by a factor of $c$ so that \[E = \hbar \omega, p = \hbar k\]
 \end{theorem}
 
 Furthermore, we may express any wave function as $\psi(x,t) = e^{i(xk-t\omega)}$. 
 
 \begin{proof}
-    Take a Galilean transformation with respect to $x$ to get $x = x' - vt$ where $\psi$ has $x$ period $\lambda$, so Raise $\psi(x,t) = e^{i(xk - \omega t)}$ to get an invariant. 
+    Take a Galilean transformation with respect to $x$ to get $x = x' - vt$ where $\psi$ has $x$ period $\lambda$, so Raise $\psi(x,t) = e^{i(xk - \omega t)} = $ to get an invariant. 
 \end{proof}
+
+\begin{remark}
+    The Galilean transformation guarantees that the sign does not change. If we wanted $x' + vt$, then our velocity must be negative!
+\end{remark}
 
 Therefore, the momentum operator is $-i \hbar \frac{\partial}{\partial x}$, and the Hamiltonian operator for the single wave \[\hat{H} = -\frac{\hbar^2}{2m} \nabla^2 + V(r,t)\] where $\nabla = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial}{\partial z^2}$. Furthermore, we may write $\hbar \omega = i \frac{\partial}{\partial t}$.
 
 \begin{theorem}[Schrodinger Equation]
-    If $\Psi$ is a wave function, then \[i \hbar \frac{\partial }{\partial t} \Psi(x,t) = -\frac{\hbar^2}{2m} \frac{\partial^2}{\partial x^2}\Psi(x,t) + V(x,t) \Psi(x,t)\] where $V$ is the potential energy of the wave. 
+    If $\Psi$ is a wave function, then \[i \hbar \frac{\partial }{\partial t} \Psi(x,t) = -\frac{\hbar^2}{2m} \frac{\partial^2}{\partial x^2}\Psi(x,t) + V(x,t) \Psi(x,t)\] where $V$ is the potential energy of the wave. Alternatively, \[\hat{H} \Psi(x,t) = \hat{E} \Psi(x,t)\] where $\hat H$ and $\hat E$ are operators. 
 \end{theorem}
 
 \begin{proof}
-    Consider the Hamiltonian operator of a particle \[\]
-    Let $\Psi = e^{xk + t\omega}$. Start with the classical \[\frac{p^2}{2m} + V(x,t) = E\] \[\frac{p^2}{2m} \Psi(x,t) + V(x,t) \Psi = hf \Psi(x,t)\] \[-\frac{\hbar^2}{2m} \frac{\partial}{\partial^2} \Psi(x,t) + V(x,t)\Psi(v,t) = i\frac{\partial}{\partial t} \Psi(x,t)\]
+    % Consider the Hamiltonian operator of a particle \[\hat H = \]
+    Let $\Psi = e^{xk + t\omega}$. Start with the classical \[\frac{p^2}{2m} + V(x,t) = E\] \[\frac{p^2}{2m} \Psi(x,t) + V(x,t) \Psi = hf \Psi(x,t)\] \[-\frac{\hbar^2}{2m} \frac{\partial}{\partial x^2} \Psi(x,t) + V(x,t)\Psi(v,t) = i\frac{\partial}{\partial t} \Psi(x,t)\]
 \end{proof}
 
-\begin{definition}[Continuous Linear Operator]
-    We denote   
+Note that the momentum operator is \[\hat p = \frac{\hbar}{i} \frac{\partial}{\partial x}\] and we can define a position operator to be \[\hat x \phi(x,t) = x\phi(x,t)\] where $\hat x f(x) = x f(x)$. 
+
+\begin{definition}[Commutator]
+    The commutator of two operators is \[[\hat A, \hat B] = \hat A \hat B - \hat B \hat A\] which is $0$ iff $\hat A$ commutes with $\hat B$. 
 \end{definition}
+
+\begin{definition}[Continuous Linear Operator]
+    Linear operators $\hat A, \hat B$ are linear iff \[\hat A (\phi + \psi) = \hat A \phi + \hat A \psi\] \[(\hat A + \hat B) \phi = \hat A \phi + \hat B \phi\]
+\end{definition}
+
+Commutators are linear operators by definition. One common commutator is \[[\hat x, \hat p]\phi(x) = (\hat x \hat p - \hat p \hat x)\phi(x) = \hat x \frac{\hbar}{i} \frac{\partial}{\partial x} \psi(x,t) - \frac{\hbar}{i} \frac{\partial}{\partial t} (\hat x \psi(x,t))\] \[ = x \frac{\hbar}{i} \frac{\partial \psi(x,t)}{\partial x} - x\frac{\hbar}{i} \frac{\partial \psi(x,t)}{\partial x} - \frac{\hbar}{i} \psi(x,t) = i\hbar \psi(x,t)\] and hence \[[\hat x, \hat p] = i\hbar\]
+
+\begin{remark}
+    It is interesting to note that $[\hat A, \hat B] = - [\hat B, \hat A]$. 
+\end{remark}
+
+
+\begin{theorem}[Uncertainty Principle]
+        
+\end{theorem}
+
+
 
 \end{document}
