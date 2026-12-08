@@ -27,6 +27,17 @@
 
 
 
+\makeatletter
+\renewenvironment{cases}[1][l]{\matrix@check\cases\env@cases{#1}}{\endarray\right.}
+\def\env@cases#1{%
+  \let\@ifnextchar\new@ifnextchar
+  \left\lbrace\def\arraystretch{1.2}%
+  \array{@{}#1@{\quad}l@{}}}
+\makeatother
+
+
+
+
 %%%%%%%%%%%%%  THEOREMS  %%%%%%%%%%%%%%%%%
 % Let's define some theorem environments
 % To use later in the paper
@@ -38,8 +49,7 @@
 % \newtheorem{definition}{Definition} % the star prevents numbering
 
 % Remarks
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
+
 
 
 \definecolor{formalshade}{rgb}{0.95,0.95,1}
@@ -61,11 +71,15 @@
 %   \vspace{2pt}\end{adjustwidth}\endMakeFramed%
 % }
 
+\newenvironment{pf}{\paragraph{} \textit{Proof.}}{\hfill$\square$}
+\newenvironment{coro}{\paragraph{} \textbf{Corollary.}}{}
+
+
 \theoremclass{Problem}
 \theoremstyle{empty}
 \theorembodyfont{\normalfont}
  \newcommand{\pmbox}[1]{
-  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=green!100, fill=green!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=black, fill=green!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
   \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
   \noindent%
   \begin{tikzpicture}%
@@ -81,11 +95,31 @@
 \def\theoremframecommand{\pmbox}
 \newshadedtheorem{problem}{Problem}
 
+\theoremclass{Remark}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+ \newcommand{\rmbox}[1]{
+  \tikzstyle{rmbox} = [rectangle, rounded corners, draw=black, fill=black!5, opacity = 0.8, inner sep=10pt, drop shadow={fill=black!5, opacity=.5}]%
+  \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+  \noindent%
+  \begin{tikzpicture}%
+    \node [rmbox] (box){%
+      \begin{minipage}{0.95\textwidth}%
+        \text{#1}%
+      \end{minipage}%
+    };%\
+    \node[fancytitle, right = 10pt] at (box.north west) { \textbf{Remark}
+    };%
+    \end{tikzpicture}}
+
+\def\theoremframecommand{\rmbox}
+\newshadedtheorem{remark}{Remark}
+
 \theoremclass{Proof}
 \theoremstyle{empty}
 \theorembodyfont{\normalfont}
  \newcommand{\pppmbox}[1]{
-  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=cyan!100, fill=cyan!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=black, fill=cyan!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
   \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
   \noindent%
   \begin{tikzpicture}%
@@ -105,7 +139,7 @@
 \theoremstyle{empty}
 \theorembodyfont{\normalfont}
  \newcommand{\embox}[1]{
-  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=Dandelion!100, fill=Dandelion!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=black, fill=Dandelion!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
   \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
   \noindent%
   \begin{tikzpicture}%
@@ -127,7 +161,7 @@
 \theorembodyfont{\normalfont}
 
  \newcommand{\dpmbox}[1]{
-  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=gray!100, fill=gray!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+  \tikzstyle{pmbox} = [rectangle, rounded corners, draw=black, fill=gray!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
   \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
   \noindent%
   \begin{tikzpicture}%
@@ -147,7 +181,7 @@
 \theoremstyle{empty}
 \theorembodyfont{\normalfont}
 \newcommand{\tpmbox}[1]{
-\tikzstyle{tpmbox} = [rectangle, rounded corners, draw=gray!100, fill=gray!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+\tikzstyle{tpmbox} = [rectangle, rounded corners, draw=black, fill=gray!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
 \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
 \noindent%
 \begin{tikzpicture}%
@@ -163,12 +197,32 @@
 \def\theoremframecommand{\tpmbox}
 \newshadedtheorem{theorem}{Theorem}
 
+\theoremclass{Lemma}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+\newcommand{\lmbox}[1]{
+\tikzstyle{lmbox} = [rectangle, rounded corners, draw=black, fill=gray!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+\tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+\noindent%
+\begin{tikzpicture}%
+\node [lmbox] (box){%
+  \begin{minipage}{0.95\textwidth}%
+    \textit{#1}%
+  \end{minipage}%
+};%\
+\node[fancytitle, right = 10pt] at (box.north west) { \textbf{Lemma}
+};%
+\end{tikzpicture}}
+
+\def\theoremframecommand{\lmbox}
+\newshadedtheorem{lemma}{Theorem}
+
 
 \theoremclass{Proposition}
 \theoremstyle{empty}
 \theorembodyfont{\normalfont}
 \newcommand{\propmbox}[1]{
-\tikzstyle{tpmbox} = [rectangle, rounded corners, draw=orange!100, fill=orange!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+\tikzstyle{tpmbox} = [rectangle, rounded corners, draw=black, fill=orange!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
 \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
 \noindent%
 \begin{tikzpicture}%
@@ -184,12 +238,33 @@
 \def\theoremframecommand{\propmbox}
 \newshadedtheorem{proposition}{Proposition}
 
+
+\theoremclass{Corollary}
+\theoremstyle{empty}
+\theorembodyfont{\normalfont}
+\newcommand{\corombox}[1]{
+\tikzstyle{tpmbox} = [rectangle, rounded corners, draw=black, fill=Melon!5, inner sep=10pt, drop shadow={fill=black, opacity=.2}]%
+\tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
+\noindent%
+\begin{tikzpicture}%
+\node [corombox] (box){%
+  \begin{minipage}{0.95\textwidth}%
+    \textit{#1}%
+  \end{minipage}%
+};%\
+\node[fancytitle, right = 10pt] at (box.north west) { \textbf{Corollary}
+};%
+\end{tikzpicture}}
+
+\def\theoremframecommand{\corombox}
+\newshadedtheorem{corollary}{Corollary}
+
 \theoremclass{Solution}
 \theoremstyle{empty}
 \theorembodyfont{\normalfont}
 
  \newcommand{\spmbox}[1]{
-  \tikzstyle{spmbox} = [rectangle, rounded corners, fill=green!5, draw=green!100, inner sep=10pt]%
+  \tikzstyle{spmbox} = [rectangle, rounded corners, fill=green!5, draw=black, inner sep=10pt]%
   \tikzstyle{fancytitle} =[fill=white, text=black, rectangle, rounded corners, draw= black]%
   \noindent%
   \begin{tikzpicture}%
@@ -204,6 +279,8 @@
  
 \def\theoremframecommand{\spmbox}
 \newshadedtheorem{solution}{Solution}
+
+\newcommand{\of}{\circ}
 
 % \begin{figure}
 %     \centering%
@@ -381,8 +458,101 @@ Define $f(t) = \sum_{x\in X} t^x$ to be a generating function. Then \[|A| = \lim
 \[|B||C| \ge \left (\lim_{T \to \infty}\frac{1}{T} \int_0^T |f(e^{i\theta})^{2025}| \mathrm d\theta \right )^2\] by Cauchy-Schwarz. To deal with $A$, write \[|A| = \lim_{T \to \infty} \frac{1}{T} \int_0^T e^{-id\theta} \prod_{j=1}^{2025} f(e^{i\lambda_j \theta}) \mathrm d\theta\] \[ \le \left ( \lim_{T \to \infty} \frac{1}{T} \prod_{j=1}^{2025} \int_0^T \left ( e^{-id\theta} f(e^{i\lambda_j \theta})\right )^{2025} \mathrm d\theta \right )^{\frac{1}{2025}} \le \lim_{T \to \infty}\frac{1}{T} \int_0^T |f(e^{i\theta})^{2025}| \mathrm d\theta\] as desired
 \end{solution}
 
+For a function $f$, define its fourier coefficients $\hat f(n)$ as \[\hat f(n) = \frac{1}{2\pi} \int_{-\pi}^\pi f(x) e^{-inx} \ \mathrm dx\]
+
+
+\begin{theorem}[Parseval's Theorem]
+  Suppose that $A(x)$ and $B(x)$ are two complex-valued functions that are square-integrable. Then \[\begin{cases}
+    A(x) = \sum_{n=-\infty}^\infty a_n e^{inx} \\ B(x) = \sum_{n = -\infty}^\infty b_n e^{inx}
+  \end{cases} \implies \sum_{n = -\infty}^\infty a_n \overline{b_n} = \frac{1}{2\pi} \int_{-\pi}^\pi A(x) \overline{B(x)} \ \mathrm dx\]
+\end{theorem}
+
+\begin{pf}
+  Note that \[\frac{1}{2\pi} \int_{-\pi}^\pi \left ( \sum_{n=-\infty}^\infty a_n e^{inx} \right ) \left ( \sum_{n = -\infty}^\infty \overline{b_{n}e^{inx}} \right ) \ \mathrm dx\] \[ = \frac{1}{2\pi}\int_{-\pi}^\pi \sum_{n=-\infty}^\infty a_n\overline{b_n} \ \mathrm dx = \sum_{n=-\infty}^\infty a_n\overline{b_n}\] because everything integrates to $0$. 
+\end{pf}
+
+\begin{coro}
+  If $f$ is square-integrable function on $[-\pi, \pi]$, then \[\frac{1}{2\pi} \int_{-\pi}^\pi |f(x)|^2 \ \mathrm dx = \sum_{n = -\infty}^\infty |\hat f(n)|^2\]
+\end{coro}
+
+\begin{coro}
+  \[\sum_{k=1}^\infty \frac{1}{k^4} = \frac{\pi^4}{90}\] by taking $f(x) = x^2$.
+\end{coro}
+
+\begin{theorem}[Parseval–Plancherel Identity]
+   If $f$ is an $L^2$ function, then \[\int_{-\infty}^\infty |f(x)|^2 \ \mathrm dx = \int_{-\infty}^\infty |\hat f(x)|^2 \ \mathrm dx\] 
+\end{theorem}
+
+\begin{pf}
+Same as Parseval's Theorem but with integration on $a_n = f(n)$, $\overline{b_n} = \overline{f(n)}$ but with \[A(n) = \frac{1}{2\pi} \int_{-\pi}^\pi a_n e^{-inx} \ \mathrm dx\] so we integrate instead of sum. 
+\end{pf}
+
+\begin{coro}
+  $\hat f$ also belongs to $L^2$. 
+\end{coro}
+
+Let $\mathbb T = \{\zeta : |\zeta| = 1\}$ and $\mathbb D = \{z : |z| < 1\}$. 
+
+\begin{theorem}[Fej$\accent{e}$r-Riesz]
+  A Laurant polynomial $q(z) = \sum_{k = -m}^m q_kz^k$ with coefficients in $\mathbb C$ such that $q(\zeta) \ge 0, \zeta \in \mathbb T$ can be written as \[q(\zeta) = |p(\zeta)|^2 = p(\zeta)^\ast p(\zeta)\] for a polnyomial \[p = p_0 + \ldots + p_mz^m\] Furthermore, $p$ can have no roots in $\mathbb D$. 
+\end{theorem}
+
+\begin{proof}
+  Note that $q$ is symmetric. Inductively generate the coefficients $[z^m], \ldots, [z^0], \ldots, [z^{-m}]$ to get a polynomial in a constant term. The only criteria is that the resulting polynomial is positive definite, so $q(\zeta) \ge 0$ suffices. 
+\end{proof}
+
+
+
+\begin{remark}
+  
+\end{remark}
+
+\begin{coro}
+  
+\end{coro}
+
+\begin{problem}
+  Find the smallest $M$ such that there exists $a,b,c,d \in \mathbb T$ such that\[|az^3 + bz^2 + cz + d |\le M\] for all $z \in \mathbb T$. 
+\end{problem}
+
+\begin{solution}
+  The lower bound can be obtained from \[m^2 \le (az^3 + bz^2 + cz + d)\overline{(az^3+bz^2+cz+d)} = 4 + 2 \text{Re}(P(z))\] where $P(z) = a\overline bz + b\overline cz + c\overline dz + a\overline cz^2 + b\overline dz^2 a\overline dz^3$. Notice that \[|P(z)|^2 + |P(\omega z)|^2 + |P(\omega^2 z)|^2 = 12 + 6\text{Re}(a\overline dz^3)\le 18\] so $m=\sqrt{6}$ is a lower bound. It is the best lower bound by $a=d=1$ and $b=c$
+  
+  Let $a=d=1$, $b = e^{i(u+v)}$, $c = e^{i(u-v)}$. Then \[\]
+\end{solution}
+
 
 \section{Analysis}
+
+Suppose that $f$ is analytic at $z_0$, so the Laurent series is \[f(z) = a_n(z - z_0)^n + \ldots\] We say that $f$ has a pole at $z_0$ of order $k$ if the highest degree in $f(\frac{1}{z})$ is $k$. Furthermore, we say it has a zero of $k$ if $n=k$. 
+
+\begin{theorem}[Cauchy Integral Formula]
+  Given a holomorphic function at an interior point $a$, \[f(a) = \frac{1}{2\pi i } \oint_{C} \frac{f(z)}{z-a} \ \mathrm dz\]
+\end{theorem}
+
+\begin{pf}
+  \[\frac{1}{2\pi i}\int_{C} \frac{f(z)}{z-a} \ \mathrm dz - f(a) = \frac{1}{2\pi i} \int_C \frac{f(z) - f(a)}{z-a} \ \mathrm dz\] \[ = \frac{1}{2\pi i} \int_C \frac{f(a + \epsilon e^{it}) - f(a)}{\epsilon e^{it}} \epsilon e^{it}i \ \mathrm dz = \frac{1}{2\pi} \int_{C} f(a + \epsilon e^{it}) - f(a) \ \mathrm dz = 0\]
+\end{pf}
+
+\begin{theorem}[Laurent Series]
+  If a complex function $f(z)$ is analytic in an annular region between two concentric circles centered at $z_0$, then there exists a unique power series expansion of $f$ in the annular region. 
+\end{theorem}
+
+\begin{pf}
+  The series must converge by L'Hopital's multiple times on the difference $\lim_{z \to a} \frac{f(z) - P(z)}{(x-a)^k}$ which converges for all $k$. The coefficients are unique by 
+
+  Furthermore, the coefficients of $f(z)$ are given by \[f(z) = \sum_{k = 0}a_k(z-z_0)^k + \sum_{k=1} b_k(z-z_0)^{-k}\] \[a_k = \frac{1}{2\pi i } \oint_{K_1} \frac{f(z)}{(z-a)^{k+1}} \ \mathrm dz\] \[b_k = \frac{1}{2\pi i} \oint_{K_2} \frac{f(z)}{(z-a)^{1-k}} \ \mathrm dz\] where $K_1$ and $K_2$ are the concentric circles of radii $r_1$ and $r_2 < r_1$ respectively.
+\end{pf}
+
+The residue of 
+
+\begin{theorem}[Cauchy Residue Theorem]
+  If $f(z)$ is an analytic function on the region $0 < |z-z_0| < R$, the contour integral around that region is the sum of the complex residues of the poles in that region. 
+\end{theorem}
+
+\begin{pf}
+  Let $f(z) = \sum_{n = -\infty}^\infty a_n (z-z_0)^n$ where $z_0$ is a pole. Then the counterclockwise contour integral is \[\int_\gamma f(z) \ \mathrm dz = \sum_{n=-\infty}^{-2} \int_\gamma (z-z_0)^n a_n \ \mathrm dz + a_{-1} \int_{\gamma} \frac{1}{z-z_0} \ \mathrm dz + \sum_{n=0}^\infty \int_\gamma a_n (z-z_0)^n \ \mathrm dz\] The left and right sums vanish while the middle sum evaluates to \[a_{-1} \int_\gamma \frac{1}{z-z_0} \ \mathrm dz = a_{-1} \int_{0}^{2\pi} \frac{i \rho e^{it}}{\rho e^{it}} \ \mathrm dt = 2\pi i a_{-1}\]
+\end{pf}
 
 \begin{theorem}[Gauss-Lucas]
 Given a polnyomial $f(z) \in \mathbb C[x]$ with roots $z_1, z_2, \ldots, z_n$, its derivative $f'(z)$ with roots $w_1, w_2, \ldots, w_{n-1}$ lie within the convex hull of $z_1, \ldots, z_n$

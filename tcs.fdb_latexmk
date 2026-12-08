@@ -1,6 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1794370893.93638 "/Users/ray/Book/tcs.tex" "tcs.pdf" "tcs" 1794370896.01163 0
-  "/Users/ray/Book/tcs.tex" 1794370889.33 9290 a1e91e8fda92ae5bbcdc341ff896b0eb ""
+["pdflatex"] 1796730276.27462 "tcs.tex" "tcs.pdf" "tcs" 1796730278.50866 0
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -206,9 +205,9 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1777343030 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "tcs.aux" 1794370895.85272 3456 a0aad13efd7fa9560277351d36f808be "pdflatex"
+  "tcs.aux" 1796730278.30881 3456 a0aad13efd7fa9560277351d36f808be "pdflatex"
   "tcs.tex" 1794370889.33 9290 a1e91e8fda92ae5bbcdc341ff896b0eb ""
-  "tcs.toc" 1794370895.85488 613 7fcf112331accafc6ad23196cdbd8e67 "pdflatex"
+  "tcs.toc" 1796730278.31264 613 7fcf112331accafc6ad23196cdbd8e67 "pdflatex"
   (generated)
   "tcs.aux"
   "tcs.log"

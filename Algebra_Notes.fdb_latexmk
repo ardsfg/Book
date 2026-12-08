@@ -1,6 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1794070894.11244 "/Users/ray/Book/Algebra_Notes.tex" "Algebra_Notes.pdf" "Algebra_Notes" 1794070897.34966 0
-  "/Users/ray/Book/Algebra_Notes.tex" 1794070893.85357 17861 80d5624a7c47c21a5aa8c494ff90e7b1 ""
+["pdflatex"] 1796730029.75262 "Algebra_Notes.tex" "Algebra_Notes.pdf" "Algebra_Notes" 1796730055.24292 2
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -37,8 +36,6 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb" 1248133631 32587 1788b0c1c5b39540c96f5e42ccd6dae8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
-  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb" 1248133631 37944 359e864bd06cde3b1cf57bb20757fb06 ""
-  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/babel-dutch/dutch.ldf" 1630268686 6785 9a88117cf3b054cf3e3476265f93dce2 ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/babel/babel.sty" 1773085155 147019 a132d5463be1676209afefa6c8d009c6 ""
@@ -211,13 +208,12 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1777343030 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "Algebra_Notes.aux" 1794070897.14665 11929 afacb3727a25e0ae06c3e0685ce776c1 "pdflatex"
-  "Algebra_Notes.tex" 1794070893.85357 17861 80d5624a7c47c21a5aa8c494ff90e7b1 ""
-  "Algebra_Notes.toc" 1794070897.15108 2025 5c8cbc43cdc7b13d593d8a39ad16a052 "pdflatex"
+  "Algebra_Notes.aux" 1796730054.99614 9485 5e9f5a54bb33e9aeef145a39f661515a "pdflatex"
+  "Algebra_Notes.tex" 1796701742.56985 25639 a94db0a17e31fb12ed8afb24e84bfc60 ""
+  "Algebra_Notes.toc" 1796730031.45312 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "Algebra_Notes.aux"
   "Algebra_Notes.log"
   "Algebra_Notes.pdf"
-  "Algebra_Notes.thm"
   "Algebra_Notes.toc"
   (rewritten before read)

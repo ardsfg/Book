@@ -10,15 +10,25 @@
 \contentsline {definition}{{Definition}{3}{Continuous Fourier Decomposition}}{4}{definition.3}%
 \contentsline {problem}{{Problem}{4}{2025 CTST 15}}{4}{problem.4}%
 \contentsline {solution}{{Solution}{3}{}}{5}{solution.3}%
-\contentsline {theorem}{{Theorem}{2}{Gauss-Lucas}}{5}{theorem.2}%
-\contentsline {proof}{{Proof}{1}{}}{6}{proof.1}%
-\contentsline {definition}{{Definition}{4}{Point Derivative}}{6}{definition.4}%
-\contentsline {proposition}{{Proposition}{1}{Gauss-Lucas for Point Derivative}}{6}{proposition.1}%
-\contentsline {proof}{{Proof}{2}{}}{6}{proof.2}%
-\contentsline {problem}{{Problem}{5}{2026 CTST 3}}{7}{problem.5}%
+\contentsline {theorem}{{Theorem}{2}{Parseval's Theorem}}{5}{theorem.2}%
+\contentsline {theorem}{{Theorem}{3}{Parseval–Plancherel Identity}}{6}{theorem.3}%
+\contentsline {theorem}{{Theorem}{4}{Fej\accent er-Riesz}}{6}{theorem.4}%
+\contentsline {proof}{{Proof}{1}{}}{7}{proof.1}%
+\contentsline {remark}{{Remark}{1}{}}{7}{remark.1}%
+\contentsline {problem}{{Problem}{5}{}}{7}{problem.5}%
 \contentsline {solution}{{Solution}{4}{}}{7}{solution.4}%
-\contentsline {problem}{{Problem}{6}{2018 Putnam B2}}{8}{problem.6}%
-\contentsline {solution}{{Solution}{5}{}}{8}{solution.5}%
-\contentsline {theorem}{{Theorem}{3}{Riemann-Roch}}{8}{theorem.3}%
-\contentsline {theorem}{{Theorem}{4}{Hasse-Weil}}{8}{theorem.4}%
-\contentsline {proof}{{Proof}{3}{}}{8}{proof.3}%
+\contentsline {theorem}{{Theorem}{5}{Cauchy Integral Formula}}{8}{theorem.5}%
+\contentsline {theorem}{{Theorem}{6}{Laurent Series}}{8}{theorem.6}%
+\contentsline {theorem}{{Theorem}{7}{Cauchy Residue Theorem}}{9}{theorem.7}%
+\contentsline {theorem}{{Theorem}{8}{Gauss-Lucas}}{9}{theorem.8}%
+\contentsline {proof}{{Proof}{2}{}}{9}{proof.2}%
+\contentsline {definition}{{Definition}{4}{Point Derivative}}{10}{definition.4}%
+\contentsline {proposition}{{Proposition}{1}{Gauss-Lucas for Point Derivative}}{10}{proposition.1}%
+\contentsline {proof}{{Proof}{3}{}}{10}{proof.3}%
+\contentsline {problem}{{Problem}{6}{2026 CTST 3}}{10}{problem.6}%
+\contentsline {solution}{{Solution}{5}{}}{11}{solution.5}%
+\contentsline {problem}{{Problem}{7}{2018 Putnam B2}}{11}{problem.7}%
+\contentsline {solution}{{Solution}{6}{}}{12}{solution.6}%
+\contentsline {theorem}{{Theorem}{9}{Riemann-Roch}}{12}{theorem.9}%
+\contentsline {theorem}{{Theorem}{10}{Hasse-Weil}}{12}{theorem.10}%
+\contentsline {proof}{{Proof}{4}{}}{12}{proof.4}%

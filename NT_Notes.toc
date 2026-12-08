@@ -1,13 +1,18 @@
 \babel@toc {dutch}{}\relax 
 \contentsline {section}{\numberline {1}Olympiad Number Theory}{2}{section.1}%
 \contentsline {section}{\numberline {2}Analytic Number Theory}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Merten's Theorems}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Interesting Results from NT Textbook}{5}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Chebychev Results}{6}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Prime Number Theorem}{12}{subsection.2.4}%
-\contentsline {subsubsection}{\numberline {2.4.1}Complex Analysis Proof}{12}{subsubsection.2.4.1}%
-\contentsline {subsubsection}{\numberline {2.4.2}Elementary Proof}{12}{subsubsection.2.4.2}%
-\contentsline {section}{\numberline {3}Algebraic Number Theory}{12}{section.3}%
-\contentsline {section}{\numberline {4}Computational Number Theory}{12}{section.4}%
-\contentsline {section}{\numberline {5}Obscure Theorems}{12}{section.5}%
+\contentsline {subsection}{\numberline {2.1}Merten's Theorems}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Interesting Results from NT Textbook}{6}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Fourier}{7}{subsubsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.3}Chebychev Results}{9}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Dirichlet's Theorem}{9}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Dirichlet Density Proof}{9}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Natural Density Proof}{14}{subsubsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.5}Prime Number Theorem}{18}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Complex Analysis Proof}{18}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Elementary Proof}{21}{subsubsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.6}Catalan's Conjecture / Mihăilescu's Theorem}{22}{subsection.2.6}%
+\contentsline {section}{\numberline {3}Algebraic Number Theory}{22}{section.3}%
+\contentsline {section}{\numberline {4}Computational Number Theory}{22}{section.4}%
+\contentsline {section}{\numberline {5}Obscure Theorems}{22}{section.5}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

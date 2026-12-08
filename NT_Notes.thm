@@ -1,28 +1,53 @@
-\contentsline {problem}{{Problem}{1}{IMSC 2023}}{2}{problem.1}%
-\contentsline {solution}{{Solution}{1}{}}{2}{solution.1}%
-\contentsline {theorem}{{Theorem}{1}{Abel's}}{3}{theorem.1}%
-\contentsline {proof}{{Proof}{1}{}}{3}{proof.1}%
-\contentsline {theorem}{{Theorem}{2}{First}}{3}{theorem.2}%
-\contentsline {proof}{{Proof}{2}{}}{3}{proof.2}%
-\contentsline {theorem}{{Theorem}{3}{Second}}{4}{theorem.3}%
+\contentsline {lemma}{{Theorem}{1}{Gauss}}{2}{lemma.1}%
+\contentsline {proof}{{Proof}{1}{}}{2}{proof.1}%
+\contentsline {theorem}{{Theorem}{1}{Hensel}}{2}{theorem.1}%
+\contentsline {problem}{{Problem}{1}{IMSC 2023}}{3}{problem.1}%
+\contentsline {solution}{{Solution}{1}{}}{3}{solution.1}%
+\contentsline {theorem}{{Theorem}{2}{Abel's}}{3}{theorem.2}%
+\contentsline {proof}{{Proof}{2}{}}{4}{proof.2}%
+\contentsline {theorem}{{Theorem}{3}{First}}{4}{theorem.3}%
 \contentsline {proof}{{Proof}{3}{}}{4}{proof.3}%
-\contentsline {theorem}{{Theorem}{4}{Third}}{5}{theorem.4}%
+\contentsline {theorem}{{Theorem}{4}{Second}}{5}{theorem.4}%
 \contentsline {proof}{{Proof}{4}{}}{5}{proof.4}%
-\contentsline {lemma}{{Theorem}{1}{}}{5}{lemma.1}%
-\contentsline {theorem}{{Theorem}{5}{Generalized Inversion}}{6}{theorem.5}%
-\contentsline {definition}{{Definition}{1}{Dirichlet L Function}}{7}{definition.1}%
-\contentsline {proposition}{{Proposition}{1}{}}{7}{proposition.1}%
-\contentsline {proof}{{Proof}{5}{}}{7}{proof.5}%
-\contentsline {theorem}{{Theorem}{6}{Orthogonality (Dirichlet Character)}}{7}{theorem.6}%
-\contentsline {proof}{{Proof}{6}{}}{8}{proof.6}%
-\contentsline {proposition}{{Proposition}{2}{}}{8}{proposition.2}%
-\contentsline {proof}{{Proof}{7}{}}{8}{proof.7}%
-\contentsline {lemma}{{Theorem}{2}{}}{8}{lemma.2}%
-\contentsline {lemma}{{Theorem}{3}{}}{9}{lemma.3}%
-\contentsline {lemma}{{Theorem}{4}{}}{9}{lemma.4}%
-\contentsline {remark}{{Remark}{1}{}}{10}{remark.1}%
-\contentsline {lemma}{{Theorem}{5}{}}{10}{lemma.5}%
-\contentsline {lemma}{{Theorem}{6}{}}{11}{lemma.6}%
-\contentsline {remark}{{Remark}{2}{}}{12}{remark.2}%
-\contentsline {theorem}{{Theorem}{7}{Selberg's Asymptotic Formula}}{12}{theorem.7}%
-\contentsline {lemma}{{Theorem}{7}{Zolotarev's Lemma}}{12}{lemma.7}%
+\contentsline {theorem}{{Theorem}{5}{Third}}{6}{theorem.5}%
+\contentsline {proof}{{Proof}{5}{}}{6}{proof.5}%
+\contentsline {lemma}{{Theorem}{2}{}}{6}{lemma.2}%
+\contentsline {theorem}{{Theorem}{6}{Generalized Inversion}}{7}{theorem.6}%
+\contentsline {lemma}{{Theorem}{3}{}}{7}{lemma.3}%
+\contentsline {definition}{{Definition}{1}{}}{8}{definition.1}%
+\contentsline {lemma}{{Theorem}{4}{}}{8}{lemma.4}%
+\contentsline {definition}{{Definition}{2}{}}{8}{definition.2}%
+\contentsline {lemma}{{Theorem}{5}{}}{8}{lemma.5}%
+\contentsline {lemma}{{Theorem}{6}{}}{9}{lemma.6}%
+\contentsline {theorem}{{Theorem}{7}{P$\acute {\text {o}}$lya's Inequality}}{9}{theorem.7}%
+\contentsline {definition}{{Definition}{3}{Dirichlet L Function}}{9}{definition.3}%
+\contentsline {proposition}{{Proposition}{1}{}}{10}{proposition.1}%
+\contentsline {proof}{{Proof}{6}{}}{10}{proof.6}%
+\contentsline {theorem}{{Theorem}{8}{Orthogonality (Dirichlet Character)}}{10}{theorem.8}%
+\contentsline {proof}{{Proof}{7}{}}{10}{proof.7}%
+\contentsline {proposition}{{Proposition}{2}{}}{10}{proposition.2}%
+\contentsline {proof}{{Proof}{8}{}}{10}{proof.8}%
+\contentsline {lemma}{{Theorem}{7}{}}{11}{lemma.7}%
+\contentsline {lemma}{{Theorem}{8}{}}{11}{lemma.8}%
+\contentsline {lemma}{{Theorem}{9}{}}{12}{lemma.9}%
+\contentsline {remark}{{Remark}{1}{}}{12}{remark.1}%
+\contentsline {lemma}{{Theorem}{10}{}}{13}{lemma.10}%
+\contentsline {lemma}{{Theorem}{11}{}}{13}{lemma.11}%
+\contentsline {remark}{{Remark}{2}{}}{14}{remark.2}%
+\contentsline {lemma}{{Theorem}{12}{Morera's Theorem}}{14}{lemma.12}%
+\contentsline {lemma}{{Theorem}{13}{}}{15}{lemma.13}%
+\contentsline {remark}{{Remark}{3}{}}{16}{remark.3}%
+\contentsline {theorem}{{Theorem}{9}{Perron's}}{16}{theorem.9}%
+\contentsline {proof}{{Proof}{9}{}}{16}{proof.9}%
+\contentsline {theorem}{{Theorem}{10}{Hadamard Factorization}}{17}{theorem.10}%
+\contentsline {lemma}{{Theorem}{14}{}}{17}{lemma.14}%
+\contentsline {lemma}{{Theorem}{15}{Gamma Reflection}}{18}{lemma.15}%
+\contentsline {proof}{{Proof}{10}{}}{18}{proof.10}%
+\contentsline {lemma}{{Theorem}{16}{}}{18}{lemma.16}%
+\contentsline {lemma}{{Theorem}{17}{}}{19}{lemma.17}%
+\contentsline {lemma}{{Theorem}{18}{}}{19}{lemma.18}%
+\contentsline {lemma}{{Theorem}{19}{}}{19}{lemma.19}%
+\contentsline {lemma}{{Theorem}{20}{}}{20}{lemma.20}%
+\contentsline {lemma}{{Theorem}{21}{}}{21}{lemma.21}%
+\contentsline {theorem}{{Theorem}{11}{Selberg's Asymptotic Formula}}{21}{theorem.11}%
+\contentsline {lemma}{{Theorem}{22}{Zolotarev's Lemma}}{22}{lemma.22}%

@@ -343,6 +343,28 @@
 
 \section{Olympiad Number Theory}
 
+\begin{lemma}[Gauss]
+  $a$ is a quadratic residue $\pmod p$ iff there are an even number of terms greater than $\frac{p}{2}$ in \[a, 2a, \ldots, \frac{p-1}{2} \cdot a\]
+\end{lemma}
+
+\begin{proof}
+  Define the absolute value of $x$, \[|x| = \begin{cases}[c]
+    x & \text{if $x < \frac{p}{2}$} \\ p-x & \text{if $x > \frac{p}{2}$}
+  \end{cases}\] Then if $n$ is the number of terms greater than $\frac{p}{2}$ in $a, 2a, \ldots, \frac{p-1}{2} \cdot a$, \[a^{\frac{p-1}{2}}\left (1\cdot \ldots \cdot \frac{p-1}{2} \right ) = (-1)^n \left ( 1 \cdot \ldots \cdot \frac{p-1}{2} \right )\] giving the result
+\end{proof}
+
+\begin{theorem}[Hensel]
+  If a polynomial $P(x)$ has a simple root $\pmod p$, then this root can be lifted to a unique root $\pmod {p^e}$, $e\ge 2$. 
+\end{theorem}
+
+\begin{coro}
+  There are primitve roots $\pmod p^e$ for $e \ge 1$. 
+\end{coro}
+
+\begin{pf}
+  By induction. Suppose that $P(a) \equiv 0 \pmod p^e$. Then consider \[P(a), P(a + p^e), \ldots, P(a + (p-1)p^{e})\] Each term has the form $kp^{e}$, and if $p\nmid [x]P(x)$, then there is a unique term by linearity. Otherwise, $p \mid [x]P(x)$, and the claim may not hold, because \[x^2 \equiv 7\pmod 2\] has a solution, but $x^2 \equiv 7\pmod 4$ does not. 
+\end{pf}
+
 Result from China on Quadratic Residues
 
 \begin{problem}[IMSC 2023]
@@ -386,7 +408,7 @@ Presented in a slightly wrong order, because last two problems motivate the firs
   \end{cases}$ and $f(n) = \frac{1}{\log n}$ gives \[\sum_{2\le p \le x} \frac{1}{p} = \frac{A(x)}{\log x} + \int_{2}^x \frac{A(t)}{t\log^2 t} \ \mathrm dt\] \[= 1 + \int_2^x \frac{1}{t\log t} \ \mathrm dt = O(1) + \log \log x\] for $x>>0$. 
 \end{proof}
 
-\begin{theorem}[Third]
+\begin{theorem}[Third] 
   \[\lim_{x\to \infty } \log x \prod_{p\le x} \left (1 -  \frac{1}{p} \right ) = e^{-\gamma}\] where $\gamma$ is the Euler-Mascheroni constant. 
 \end{theorem}
 
@@ -423,6 +445,8 @@ If $\alpha$ is completely multiplicative, then \[G(x) = \sum_{n\le x} \alpha(n)F
   $\frac{1}{L(s, \alpha)} = L(s, \mu \alpha)$. 
 \end{pf}
 
+
+
 % \begin{lemma}[Gauss' Lemma]
 %   For a prime $p$ and $n \in \mathbb F_p$, if $m$ is the number of terms in \[n, 2n, \ldots, \frac{p-1}{2}n\] which are greater than $\frac{p}{2}$, then \[\left ( \frac{n}{p} \right ) = (-1)^m\]
 % \end{lemma}
@@ -435,7 +459,55 @@ If $\alpha$ is completely multiplicative, then \[G(x) = \sum_{n\le x} \alpha(n)F
 %   This is also a theorem used in olympiad number theory. 
 % \end{remark}
 
+\subsubsection{Fourier}
+
+\begin{lemma}
+  If $f$ is an arithmetic function that is peridic $\pmod k$, then there exists a unique arithemtic functin $g(x)$ such that \[f(m) = \sum_{n=0}^{k-1} g(n)e^{\frac{2\pi i n}{k}}\] \[g(m) = \frac{1}{k} \sum_{n=0}^{k-1} f(n) e^{-\frac{2\pi i n}{k}}\]
+\end{lemma}
+
+\begin{coro}
+  The inverse fourier transform is given by the formula for $g(n)$. 
+\end{coro}
+
+\begin{definition}
+For any Dirichlet character $\chi$ mod $k$, the Gauss sum is \[G(n,\chi) = \sum_{m=1}^k \chi(m)e^{\frac{2\pi i mn}{k}}\]
+\end{definition}
+
+\begin{lemma}
+  If $\chi$ is a Dirichlet character, then \[G(n,\chi) = \overline{\chi(n)}G(1,\chi)\] when $\gcd(n,k) = 1$
+\end{lemma}
+
+\begin{pf}
+Note that \[G(n,\chi) = \sum_{m=1}^k \chi(m) e^{\frac{2\pi i mn}{k}} = \overline{\chi(n)}\sum_{m=1}^k \chi(mn) e^{\frac{2\pi i mn}{k}}\] \[ = \overline{\chi(n)} \sum_{m=1}^k \chi(m) e^{\frac{2\pi i m}{k}} = \overline{\chi(n)}G(1,\chi)\]
+\end{pf}
+
+\begin{definition}
+  The Gauss sum $G(n,\chi)$ is separable if \[G(n,\chi) = \overline{\chi(n)}G(1, \chi)\]
+\end{definition}
+
+\begin{lemma}
+  The Gauss sum of $\chi$ is separable iff \[G(n,\chi) = 0\] whenever $\gcd(n,k) > 1$. 
+\end{lemma}
+
+\begin{pf}
+  If $G(n, \chi) \neq 0$, then it cannot be separable. If it is separable, then it must evaluate to $0$. 
+\end{pf}
+
+\begin{lemma}
+  
+\end{lemma}
+
+\begin{theorem}[P$\acute{\text{o}}$lya's Inequality]
+
+\end{theorem}
+
+
+
 \subsection{Chebychev Results}
+
+\subsection{Dirichlet's Theorem}
+
+\subsubsection{Dirichlet Density Proof}
 
 Define the Von Mangoldt function \[\Lambda(n) = \begin{cases}[c]
   \log p & \text{if $n$ is a prime power $p^k$} \\ 0 & \text{otherwise}
@@ -552,9 +624,145 @@ Note that \[\log \zeta(s) = \sum_p p^{-s}\] which has no poles for $s > 1$, so \
   This proof does not show that the natural density of primes is evenly distributed. For instance, $\frac{1}{2} > \frac{1}{5} + \frac{1}{7}$ but the LHS has $1$ prime and the RHS has $2$ primes. 
 \end{remark}
 
+\subsubsection{Natural Density Proof}
+
+\begin{lemma}[Morera's Theorem]
+  Given an anlytic region $D$, any two paths $P_1$, $P_2$ living in $D$ starting at point $a$ and ending at point $b$ have the same contour integral. 
+\end{lemma}
+
+The proof is just constructing the antiderivative, which exists. A funny corollary is conservation of energy. 
+
+\begin{lemma}
+  We have \[\left | \frac{1}{2\pi i} \oint_{c-iT}^{c+iT} \frac{a^z}{z} \ \mathrm dz  \right | \le \frac{a^c}{\pi T \log \left ( \frac{1}{a} \right )} \text{ if $0 < a < 1$}\]
+  \[\left | \frac{1}{2\pi i} \oint_{c-iT}^{c+iT} \frac{a^z}{z} \ \mathrm dz-1 \right | \le \frac{a^c}{\pi T \log \left ( a \right )} \text{ if $a>1$}\]
+  \[\left | \frac{1}{2\pi i} \oint_{c-iT}^{c+iT} \frac{a^z}{z} \ \mathrm dz - \frac{1}{2} \right | \le \frac{c}{\pi T} \text{ if $a=1$}\] where absolute value denotes the norm. 
+\end{lemma}
+
+\begin{pf}
+\\ \textbf{1) }By Morera's, \[\oint_{c- iT}^{c+iT} + \oint_{c+iT}^{d+iT} = \oint_{c-iT}^{d-iT} + \oint_{d-iT}^{d+iT}\] so push $d \to \infty$ to get \[\left | \oint_{c-iT}^{c+iT} \frac{a^z}{z} \ \mathrm dz \right | = \oint_{c-iT}^{d+iT} \frac{a^z}{z} \ \mathrm dz - \oint_{c+iT}^{d+iT} \frac{a^z}{z} \ \mathrm dz\] \[\le \frac{2}{T} \oint_{c}^{d} a^x \ \mathrm dx = \frac{2a^c}{T \log \left ( \frac{1}{a} \right )}\] so dividing by $2\pi i$ gives the result. 
+\\ \textbf{2) }\[\oint_{c-iT}^{c+iT} \frac{1}{z} \ \mathrm dz = \oint_{-T}^T \frac{i}{c+ix} \ \mathrm dx = \oint_{-T}^T \frac{c}{c^2+x^2 }\ \mathrm dx + \oint_{-T}^T \frac{ic}{c^2+x^2} \ \mathrm dx\] so \[\frac{1}{2\pi i} \oint_{c-iT}^{c+iT} \frac{1}{z} \ \mathrm dz = \frac{c}{\pi} \oint_{0}^T \frac{1}{c^2+y^2} \ \mathrm dy = \frac{1}{2} - \frac{1}{\pi}\arctan \left ( \frac{c}{T} \right )\]
+\\ \textbf{3) }Note that $\frac{a^z}{z}$ evaluated at $\Re(z) = -\infty$ is convergent to $0$. By Morera's, \[\oint_{c-iT}^{c+iT} + \oint_{c+iT}^{d+iT} = \oint_{c-iT}^{d-iT} + \oint_{d-iT}^{d+iT}\] so pushing $d\to -\infty$ gives \[\oint_{c-iT}^{c+iT} \frac{a^z}{z} \ \mathrm dz = \oint_{c-iT}^{d-iT} \frac{a^z}{z} \ \mathrm dz - \oint_{c+iT}^{d+iT} \frac{a^z}{z} \ \mathrm dz\] so \[\left | \oint_{c-iT}^{c+iT} \frac{a^z}{z}\ \mathrm dz \right | \le \frac{2}{T} \oint_{c}^{d} a^x \ \mathrm dx = \frac{2a^c}{T \log \left ( a \right )}\] by the same procedure as $1)$. 
+\end{pf}
+
+\begin{remark}
+  A funny trick to integrating $\frac{1}{x^2+c^2}$. \[\int \frac{1}{x^2+c^2} \ \mathrm dx = \frac{1}{2ic}\int \frac{1}{x - ic} \ \mathrm dx - \frac{1}{2ic}\int \frac{1}{x+ic} \ \mathrm dx\] \[ = \frac{1}{2ic} \left ( \log(x-ic) - \log(x+ic) \right ) = \frac{1}{2ic} \left ( \log(e^{i \arctan \left (\frac{-c}{x} \right )}) - \log(e^{i \arctan \left (\frac{c}{x} \right )}) \right )\] \[ = \frac{1}{c} \arctan \frac{-c}{x}\] which agrees by a constant of integration. 
+\end{remark}
+
+\begin{theorem}[Perron's]
+  Let $F(f,s) = \sum_{n=1}^\infty \frac{f(n)}{n^s}$ be convergent for $s > \sigma$. Then for $c,x > 0$ and $c + s > \sigma$, \[\frac{1}{2\pi i} \oint_{c - \infty i}^{c + \infty i} F(s + z) \frac{x^z}{z} \ \mathrm dz = \sum_{n \le x} \frac{f(n)}{n^s} + \Delta\] where \[\Delta = \begin{cases}[c]
+    -\frac{1}{2} \frac{f(x)}{x^s} & \text{if $x$ is an integer} \\ 0 & \text{otherwise}
+  \end{cases}\]
+\end{theorem}
+
+\begin{proof}
+\[\frac{1}{2\pi i} \oint_{c-\infty i}^{c + \infty i} F(s+z) \frac{x^z}{z} \ \mathrm dz = \frac{1}{2\pi i} \oint_{c - \infty i}^{c + \infty i} \sum_{n=1}^\infty \frac{f(n)}{n^{z+s}} \frac{x^z}{z} \ \mathrm dz\] \[ = \frac{1}{2\pi i} \sum_{n=1}^\infty \frac{f(n)}{n^s} \oint_{c-\infty i}^{c+\infty i} \left ( \frac{x}{n} \right )^z \frac{1}{z} \ \mathrm dz\] \[ = \sum_{n\le x} \frac{f(n)}{n^s} + \Delta\] as desired
+\end{proof}
+
+\begin{theorem}[Hadamard Factorization]
+  Suppose that $f$ is entire and has growth order $p_0$. Let $k$ be the integer so that $k \le p_0 < k+1$. iF $a_1, \ldots$ denote the non-zero zeroes of $f$, then \[f(z) = e^{P(z)}z^m \prod_{n=1}^\infty E_k \left ( \frac{z}{a_n} \right )\] where $E_k(z) = (1-z)e^{z + \frac{z^2}{2} + \ldots + \frac{z^k}{k}}$.
+\end{theorem}
+
+\begin{pf}
+  \begin{lemma}
+    The canonical products satisfy \[|E_k(z)| \ge e^{-c|z|^{k+1}} \qquad \text{if} |z| \le \frac{1}{2}\] \[|E_k(z)| \ge |1-z| e^{-c'|z|^k} \qquad \text{if }|z| \ge \frac{1}{2}\]
+  \end{lemma}
+
+  \begin{pf}
+    If $|z| \le \frac{1}{2}$, then use the power series for logarithm to get \[e^{\log (1-z) + \sum_{n=1}^k \frac{z^n}{n}} = e^{-\sum_{k+1}^\infty \frac{z^n}{n}} = e^{w}\] where $|w| \le c|z|^{k+1}$ and $|e^{w}| \ge e^{- |w|}$. 
+
+    If $|z| \ge \frac{1}{2}$, then \[E_{k}(z) = |1-z| |e^{z + \ldots + \frac{z^k}{k}}| \ge |1-z| e^{-c|z|^k}\]
+  \end{pf}
+
+  Let $E(z) = z^m \prod_{n=1}^\infty E_k \left ( \frac{z}{a_n} \right )$
+\end{pf}
+
+Define the Gamma Function \[\Gamma(s) = \int_0^\infty x^{s-1} e^{-x} \ \mathrm dx\] where $\Gamma(n) = (n-1)!$ for $n \in \mathbb Z_+$. There are a few equivalent definitions of the function. 
+
+
+\[\frac{1}{\Gamma(s)} = se^{\gamma s} \prod_{n=1}^\infty \left ( 1 + \frac{s}{n} \right )e^{-\frac{s}{n}} \qquad \text{for all s}\]
+
+
+\[\Gamma(s) = \lim_{n \to \infty} \frac{n^s n!}{ s(s+1) \ldots (s+n)} \qquad  \text{for $s \neq 0,-1,-2,\ldots $}\]
+
+\begin{pf}
+The first definition is immediate by Hadamard Factorization, where 
+\end{pf}
+
+\begin{lemma}[Gamma Reflection]
+  \[\Gamma(z)\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}\]
+\end{lemma}
+
+\begin{proof}
+  \[\Gamma(z) \Gamma(1-z) = \int_{0}^\infty x^{z-1} e^{-x} \ \mathrm dx \int_{0}^\infty x^{-z}e^{x-1} \ \mathrm dx = \int_{0}^\infty \int_{0}^\infty e^{-1} x^{z-1} y^{-z} \ \mathrm dx \ \mathrm dy\]
+\end{proof}
+
+
+
 \subsection{Prime Number Theorem}
 
+
+
 \subsubsection{Complex Analysis Proof}
+
+\begin{lemma}
+\end{lemma}
+
+Define the Mellin Transformation as 
+
+The prime number theorem is equivalent to \[\vartheta(x) \sim x\] as $x \to \infty$. This is by Abel's Theorem on $a(n) = \begin{cases}
+  1 & \text{if $n$ is prime} \\ 0 & \text{otherwise}
+\end{cases}$ and $f(x) = \log x$. This gives $\vartheta(x) = \log x \pi(x) - \int_{1}^x \frac{\pi(t)}{t} \ \mathrm dt$ so \[\lim_{x\to \infty} \frac{\vartheta(x)}{x} = \lim_{x\to \infty} \frac{\pi(x)}{x}\]
+
+Denote \[\psi(x) = \sum_{k \le x} \Lambda(k)\] and define $\psi_1(x) = \int_{1}^x \psi(t) \ \mathrm dt$, so showing $\psi(x) \sim \frac{x^2}{2}$ suffices. 
+
+We will show that \[\frac{\psi_1(x)}{x} = \frac{1}{2\pi i } \int_{c - \infty i}^{c + \infty i}\]
+
+\begin{lemma}
+  If $a$ is an arithemtic function and $A(x) = \sum_{n \le x} a(n)$, then \[\sum_{n\le x} (x-n) a(n) = \int_1^x A(t) \ \mathrm dt\]
+\end{lemma}
+
+This is a consequence of Abel's identity by $f(x) = x$, so \[\sum_{n\le x} f(n) a(n) = A(x)f(x) - \int_1^x A(t)f'(t) \ \mathrm dt\] so move everything to the other side. 
+
+\begin{lemma}
+Let $A(x) = \sum_{n \le x} a(n)$ and $A_1(x) = \int_1^x A(t) \ \mathrm dt$ for some $c>0, x>0$. If we have the asymptotic formula \[A_1(x) \sim Lx^c\] then \[A(x) \sim cxL^{c-1}\]
+\end{lemma}
+
+\begin{pf}
+  Take some $A_1(x)$, $x >> 0$. Then take some $\beta$ so that \[A_1(\beta x) - A_1(x) = \int_x^{\beta x} A(t) \ \mathrm dt = A(x)(\beta x - x) \sim Lx^c(\beta^c-1)\] It therefore suffices to show that as $\beta \to 1^+$, $\frac{\beta^c - 1}{\beta-1} \to c$. Indeed, this is just L'Hopital's on $\beta$.
+\end{pf}
+
+\begin{lemma}
+  If $c > 0$, $u>0$, then \[\frac{1}{2\pi i }\int_{c - \infty i}^{c + \infty i} \frac{u^{-z}}{z(z+1)\ldots (z+k)} \ \mathrm dz = \begin{cases}
+    \frac{1}{k!} (1-u)^k & \text{if $0 < u \le 1$} \\ 0 & \text{if $u>1$}
+  \end{cases}\]
+\end{lemma}
+
+\begin{pf}
+  The integral is \[\frac{1}{2\pi i} \int_C \frac{u^{-z} \Gamma(z)}{\Gamma(z+k+1)} \ \mathrm dz\] Let $C$ describe the path from $c-\infty i \to c+\infty i$ and then $c+\infty i \to c-\infty i$ via a circular curve. 
+  \\ \textbf{Claim: }The circular arc tends to $0$ as $R \to \infty$, where $R = \sqrt{c+ T}$ and $T \to \infty $ is the complex bound of integration. 
+  \\ \textit{Proof. }The integrand can be bounded: \[\left | \frac{u^{-z} }{z(z+1) \ldots z+k} \right | \le \left | \frac{u^{-c}}{\left ( \frac{R}{2} \right )^{k+1}} \right |\] \[\int_C \frac{u^{-z}}{z\ldots (z+k)} \ \mathrm dz \le \frac{2^{k+2}\pi u^{-c}}{R^{k+1}} \to 0\] as $R \to \infty$. 
+  Therefore, we may apply the Cauchy Residue Theorem to obtain \[\frac{1}{2\pi i}\int_{c - \infty i}^{c + \infty i} \frac{u^{-z} \Gamma(z)}{\Gamma(z+k+1)} \ \mathrm dz = \sum_{n=0}^k \stackrel{\text{Res}}{z = -n}\frac{u^{-z}\Gamma(z)}{\Gamma(z+k+1)}\] \[ = \sum_{n=0}^k \frac{u^n}{\Gamma(k+1-n)} \stackrel{\text{Res}}{z = -n} \Gamma(z) = \sum_{n=0}^k \frac{u^n (-1)^n}{(n!)(k-n)!} = \frac{(1-u)^n}{k!}\]
+\end{pf}
+
+\begin{lemma}
+  If $c > 1$ and $x \ge 1$, then \[\frac{\psi_1(x)}{x^2} = \frac{1}{2\pi i}\int_{c - \infty i}^{c + \infty i} \frac{x^{s-1}}{s(s+1)} \left ( -\frac{\zeta'(s)}{\zeta(s)} \right ) \ \mathrm ds\]
+\end{lemma}
+
+\begin{pf}
+Note that Abel's gives \[\frac{\psi_1(x)}{x} = \sum_{n\le x} (1-\frac{n}{x}) \Lambda(n)\] but the previous lemma with $u = \frac{x}{n}, k=1$ gives \[1- \frac{n}{x} = \frac{1}{2\pi i}\int_{c - \infty i}^{c + \infty i} \frac{\left ( \frac{x}{n} \right )^s}{s(s+1)} \ \mathrm ds\] so \[\frac{\psi_1(x)}{x}= \sum_{n \le x} \frac{1}{2\pi i}\int_{c - \infty i}^{c + \infty i}\frac{\Lambda(n) \left (\frac{x}{n} \right )^s}{s(s+1)} = \sum_{n=1}^\infty \frac{1}{2\pi i}\int_{c - \infty i}^{c + \infty i} \frac{\Lambda(n)\left ( \frac{x}{n} \right )^s}{s(s+1)} \ \mathrm ds\] However, the integral converges by Cauchy, so \[\frac{\psi_1(x)}{x} = \frac{1}{2\pi i} \int_{c-\infty i}^{c + \infty i} \frac{x^s}{s(s+1)} \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s} \ \mathrm ds = \frac{1}{2\pi i} \int_{c-\infty i}^{c + \infty i} \frac{x^s}{s(s+1)} \left (-\frac{\zeta'(s)}{\zeta(s)} \right ) \ \mathrm ds\] so divide by $x$ to obtain the result. 
+\end{pf}
+
+\begin{lemma}
+  \[\frac{\psi_1(x)}{x^2} - \frac{1}{2}\left (1-\frac{1}{x} \right )^2 = \frac{1}{2\pi i } \int_{c-\infty i}^{c + \infty i} x^{s-1} \cdot \frac{1}{s(s+1)} \left ( - \frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s-1} \right ) \ \mathrm ds\]
+\end{lemma}
+
+\begin{pf}
+  Now we will use Lemma $3$ again with $k=2$ to obtain \[\frac{\left (1- \frac{1}{x}\right )^2}{2} = \frac{1}{2\pi i} \int_{c - \infty i}^{c + \infty i} \frac{x^s}{s(s+1)s(+2)} \ \mathrm ds\] so replace $s$ with $s-1$ and subtract to get the result. 
+\end{pf}
+
+
+This lemma is useful, because $\left ( -\frac{\zeta'(x)}{\zeta(x)} \right )$ has a pole of order $1$ at $1$, so we can make this function entire by subtracting the pole. 
+Now we can change the path of integration with $s = c + it$ to get \[\frac{\psi_1(x)}{x^2} - \frac{1}{2} \left (1- \frac{1}{x} \right )^2 = \frac{x^{c-1}}{2\pi} \int_{-\infty}^\infty e^{it \log x} \frac{1}{s(s+1)} \left ( -\frac{\zeta'(s)}{\zeta(s)} - \frac{1}{s-1} \right ) \ \mathrm dt \] and we can show that the right integral tends to $0$ by setting $c=1$. 
 
 \subsubsection{Elementary Proof}
 
@@ -563,6 +771,10 @@ ELementary proof of PNT by Erdos and Selberg in 1948.
 \begin{theorem}[Selberg's Asymptotic Formula]
   
 \end{theorem}
+
+\subsection{Catalan's Conjecture / Mihăilescu's Theorem}
+
+
 
 \section{Algebraic Number Theory}
 
