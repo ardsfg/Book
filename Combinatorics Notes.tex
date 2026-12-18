@@ -381,11 +381,11 @@ In fact, we can generalize this result to $3D$.
 \begin{lemma}[Lindström–Gessel–Viennot]
   Let $G$ be a weighted, acyclic graph, and let $A = \{a_1, a_2, \ldots, a_n\}$ and $B = \{b_1, \ldots, b_n\}$ be starting and ending vertices. Suppose that for any $i< j$ and $k<l$, every path $P_1 : a_i \to b_l$ intersects every path $P_2 : a_j \to b_k$. For two vertices, let $w(a,b)$ be the weight over the product of edges from $a \to b$. If \[M = \begin{pmatrix}
     w(a_1, b_1) & w(a_1, b_2) & \ldots & w(a_1, b_n) \\ w(a_2, b_1) & w(a_2, b_2) & \ldots & w(a_2, b_n) \\ \vdots & \vdots & \ddots & \vdots \\ w(a_n, b_1) & w(a_n, b_2) & \ldots & w(a_n, b_n)
-  \end{pmatrix}\] Let $P_1, \ldots, P_n$ be an $n$-tuple of paths from $A$ to $B$, and let $\sigma$ be a permutation of $[n]$. Then \[\det(M) = \sum_{(P_1, \ldots, P_n) : A \to B} \text{sign}(\sigma(P)) \prod_{i=1}^n w(P_i)\] where $\text{sign}(\sigma) = (-1)^{N(\sigma)}$ where $N(\sigma)$ is the number of inversions. 
+  \end{pmatrix}\] Let $P_1, \ldots, P_n$ be an $n$-tuple of paths from $A$ to $B$, and let $\sigma$ be a permutation of $[n]$. Then \[\det(M) = \sum_{(P_1, \ldots, P_n) : A \to B} \text{sign}(\sigma(P)) \prod_{i=1}^n w(P_i)\] where $\text{sign}(\sigma) = (-1)^{N(\sigma)}$ where $N(\sigma)$ is the number of inversions counts the product of weights of all nonintersecting paths.
 \end{lemma}
 
 \begin{proof}
-  By the definition of $M$, \[\det(M) = \sum_{\sigma \in S_n} \text{sign}(\sigma) \prod_{i=1}^n w(a_i, b_{\sigma(i)}) \] \[ =  \sum_{\sigma \in S_n} \text{sign}(\sigma) \sum \{w(P) : P \text{ is an $n$-tuple of paths }\}\] \[ =  \sum_{P = (P_1, \ldots, P_n) : A \to B} \text{sign}(\sigma(P)) w(P) \]
+Consider a random path counted in a specific permutation. If there are no intersections, then great. If there is at least one intersection, we hope we can make the sum cancel. Indeed, if the two intersecting paths are $(i,j)$ and $(l,k)$ for $i<l<j<k$ intersecting at a point $P$, then a simple parity argument shows that every configuration that satisfies this can be permuted within $i,l,j,k$ to achieve the reverse sign, meaning everything cancels to $0$. (not rigorous, show later in more depth)
 \end{proof}
 
 \begin{problem}[2024 Putnam A6]
@@ -415,7 +415,7 @@ In fact, we can generalize this result to $3D$.
 \begin{theorem}[Hook Length Formula]
   Given a partition of $n = \lambda_1 + \ldots + \lambda_k, \lambda_1 \ge \ldots \ge \lambda_k$, the standard Young Tableux $\lambda$ can be filled with the integers $1, \ldots, n$ in exactly \[f^{\lambda}(n) = \frac{n!}{\prod h_{ij}}\] where $h_{ij}$ denotes the length of the hook at position $i,j$. 
 \end{theorem}
-
+    
 
 
 \begin{pf}
